@@ -1,8 +1,9 @@
 # can-actuator-hil
 
-Steer-by-wire actuator software for a 1:10-scale front axle: a C++20 controller core written as step functions (dual-loop steering law, 10 kHz current loop, jam observer and safety monitors) on a fixed tick schedule; a CAN protocol with alive counter and CRC-8; and a pytest suite that steps a simulated axle in lockstep over Linux virtual CAN.
+Steer-by-wire actuator software for a 1:10-scale front axle: a C++20 controller core written as step functions (dual-loop steering law, 10 kHz current loop, jam observer and safety monitors) and a CAN protocol with alive counter and CRC-8. C++ unit tests cover both, and pytest checks the CAN message definitions against the C++ code.
 
-Status: Stage 1 (simulation tests).
+Status: Stage 1 (simulation tests) is in progress. The controller core, the CAN protocol, the axle plant model and their tests are built. Still planned: the fixed tick schedule, a virtual ECU, the pytest suite that steps the simulated axle in lockstep over Linux virtual CAN, and the requirements traceability table.
+
 Steer the axle model in your browser: https://daraodukoya.com/work/steer-by-wire/
 
 ## Plan
@@ -32,7 +33,7 @@ ctest --test-dir build --output-on-failure
 - `tools/` host tools (CAN test-vector printer)
 - `tests/` C++ unit tests
 - `dbc/` CAN message definitions
-- `hil/` Python SIL tests (later pointed at the HIL bench)
+- `hil/` Python tests: CAN message definition checks now, SIL tests planned (later pointed at the HIL bench)
 - `docs/` requirements, analysis plan, lab notebook, failure log
 - `scripts/`, `cmake/` CI, virtual CAN setup and build helpers
 
